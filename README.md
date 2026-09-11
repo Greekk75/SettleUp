@@ -125,24 +125,18 @@ Razorpay Payment Gateway
 settle-up/
 │
 ├── backend/
-│   ├── controller/
-│   ├── service/
-│   ├── repository/
-│   ├── entity/
-│   ├── security/
-│   ├── config/
-│   └── dto/
+│   ├── src/
+│   ├── .env
+│   ├── .env.example
+│   └── pom.xml
 │
 ├── frontend/
 │   ├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
+│   ├── package.json
+│   └── vite.config.js
 │
-├── .env.example
-├── README.md
-├── pom.xml
-└── application.properties
+├── HOW_TO_START.md
+└── README.md
 ```
 
 ---

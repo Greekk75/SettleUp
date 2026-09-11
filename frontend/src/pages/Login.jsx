@@ -26,9 +26,7 @@ export const Login = () => {
         login({ id, name, phone: rPhone, email, bankAccount, ifscCode }, token);
         toast.success('Account created successfully!');
       } else {
-        const response = await api.post('/auth/login', {}, {
-          auth: { username: phone, password: password }
-        });
+        const response = await api.post('/auth/login', { phone, password });
         const { token, id, name: rName, phone: rPhone, email: rEmail, bankAccount, ifscCode } = response.data;
         login({ id, name: rName, phone: rPhone, email: rEmail, bankAccount, ifscCode }, token);
         toast.success('Welcome back!');

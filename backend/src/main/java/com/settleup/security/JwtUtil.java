@@ -22,6 +22,12 @@ public class JwtUtil {
 
     public JwtUtil(@Value("${jwt.secret}") String secret,
                    @Value("${jwt.expiration:86400000}") long jwtExpiration) {
+        if (secret == null || secret.isBlank() || secret.contains("your_super_secret_jwt_key")) {
+            throw new IllegalStateException("CRITICAL SECURITY ERROR: 'jwt.secret' is unconfigured or set to insecure default in environment variables!");
+        }
+        if (secret.getBytes().length < 32) {
+            throw new IllegalStateException("CRITICAL SECURITY ERROR: 'jwt.secret' must be at least 32 characters long for HS256 algorithm safety.");
+        }
         this.key = Keys.hmacShaKeyFor(secret.getBytes());
         this.jwtExpiration = jwtExpiration;
     }

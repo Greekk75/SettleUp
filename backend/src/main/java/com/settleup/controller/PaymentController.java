@@ -56,6 +56,16 @@ public class PaymentController {
         }
     }
 
+    @GetMapping("/invoice/{invoiceId}")
+    public ResponseEntity<?> getPaymentDetails(@PathVariable UUID invoiceId) {
+        try {
+            UUID userId = getAuthenticatedUserId();
+            return ResponseEntity.ok(paymentService.getPaymentByInvoice(invoiceId, userId));
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
+    }
+
     @PostMapping("/webhook")
     public ResponseEntity<String> handleWebhook(
             @RequestBody String payload,

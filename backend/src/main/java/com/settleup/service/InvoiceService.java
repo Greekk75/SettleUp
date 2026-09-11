@@ -58,6 +58,7 @@ public class InvoiceService {
             savedInvoice = invoiceRepository.findById(savedInvoice.getId()).orElse(savedInvoice);
         } catch (Exception e) {
             System.err.println("Failed to automatically generate payment link: " + e.getMessage());
+            e.printStackTrace();
         }
 
         return mapToResponse(savedInvoice);

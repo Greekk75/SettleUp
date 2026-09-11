@@ -7,7 +7,10 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 import java.util.UUID;
 
+import com.settleup.entity.MessageType;
+
 @Repository
 public interface MessageRepository extends JpaRepository<Message, UUID> {
     List<Message> findByConversationIdOrderByCreatedAtAsc(UUID conversationId);
+    boolean existsByInvoiceIdAndMessageType(UUID invoiceId, MessageType messageType);
 }

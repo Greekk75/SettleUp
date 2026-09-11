@@ -2,6 +2,7 @@ package com.settleup.service;
 
 import com.settleup.entity.*;
 import com.settleup.repository.*;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -19,17 +20,20 @@ public class ChatService {
     private final MessageRepository messageRepository;
     private final UserRepository userRepository;
     private final InvoiceRepository invoiceRepository;
+    private final SimpMessagingTemplate messagingTemplate;
 
     public ChatService(ConversationRepository conversationRepository,
                        ConversationParticipantRepository participantRepository,
                        MessageRepository messageRepository,
                        UserRepository userRepository,
-                       InvoiceRepository invoiceRepository) {
+                       InvoiceRepository invoiceRepository,
+                       SimpMessagingTemplate messagingTemplate) {
         this.conversationRepository = conversationRepository;
         this.participantRepository = participantRepository;
         this.messageRepository = messageRepository;
         this.userRepository = userRepository;
         this.invoiceRepository = invoiceRepository;
+        this.messagingTemplate = messagingTemplate;
     }
 
     @Transactional
@@ -78,7 +82,15 @@ public class ChatService {
             message.setInvoice(invoice);
         }
 
-        return messageRepository.save(message);
+        Message savedMessage = messageRepository.save(message);
+
+        try {
+            messagingTemplate.convertAndSend("/topic/conversation/" + conversationId, savedMessage);
+        } catch (Exception e) {
+            System.err.println("Failed to broadcast WebSocket message: " + e.getMessage());
+        }
+
+        return savedMessage;
     }
 
     public List<Message> getMessages(UUID conversationId, UUID userId) {

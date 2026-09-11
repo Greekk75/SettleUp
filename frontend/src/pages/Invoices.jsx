@@ -151,7 +151,15 @@ export const Invoices = () => {
                   </td>
                   <td className="p-4 font-bold text-slate-800">₹{inv.amount}</td>
                   <td className="p-4">
-                    <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${inv.status === 'PAID' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}`}>
+                    <span className={`text-xs font-bold px-2.5 py-1 rounded-full border ${
+                      inv.status === 'PAID' || inv.status === 'SUCCESS'
+                        ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                        : inv.status === 'REFUNDED'
+                        ? 'bg-purple-50 text-purple-700 border-purple-200'
+                        : inv.status === 'FAILED'
+                        ? 'bg-rose-50 text-rose-700 border-rose-200'
+                        : 'bg-amber-50 text-amber-700 border-amber-200'
+                    }`}>
                       {inv.status}
                     </span>
                   </td>
